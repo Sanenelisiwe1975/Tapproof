@@ -33,7 +33,7 @@ TabProof keeps the tab off-chain and the trust on-chain.
 - *[Open tab]* I'm the trader. I open a tab with my supplier and lock the bond. *[Switch to Snowtrace]* There's the transaction on Fuji.
 - *[Sign vouchers]* Now I buy three times: sign, sign, sign. No wallet popup for gas, no fee. These never touched the chain.
 - *[Redeem]* Supplier side: redeem the latest voucher. *[Snowtrace]* The supplier got paid exactly what I signed for, in one transaction for three purchases.
-- *[Cheat]* Now I get greedy and sign a new voucher with a *lower* total. *[Click "prove fraud"]* The supplier submits both. *[Snowtrace]* `TraderSlashed`: the whole bond goes to the supplier, and the tab is closed.
+- *[Click "Simulate cheat"]* Now I get greedy and sign a second voucher with the same number but a different total. The supplier's screen flags the contradiction straight away. *[Click "Prove fraud"]* The supplier submits both signatures. *[Snowtrace]* `TraderSlashed`: the whole bond goes to the supplier, and the tab is closed.
 
 ## 4. Why blockchain (2:30–3:00)
 

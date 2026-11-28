@@ -43,11 +43,13 @@ Both sides need a **neutral escrow they both trust that enforces the penalty aut
 npm install
 npm test                       # Hardhat test suite (22 tests)
 cp .env.example .env           # then set PRIVATE_KEY to a funded Fuji key
-npm run deploy:fuji            # deploys, writes deployments/fuji.json, verifies on Snowtrace
-[INTERACT COMMAND]             # demo script: open tab, sign vouchers, redeem, slash
+npm run check                  # confirms Fuji (chain 43113) and the deployer balance
+npm run deploy                 # deploys, writes deployments/fuji.json + deployed.fuji.json, verifies on Snowtrace
+npm run interact               # demo: open tab, 3 free vouchers, redeem #3, prove fraud, 2nd tab, request close
+                               # (set SUPPLIER_ADDRESS in .env; tx hashes go to transactions.fuji.json)
 ```
 
-**Web app:** [HOW TO OPEN THE WEB APP]
+**Web app:** run `npm run web:sync` (writes the deployed address into `web/deployments.js`), then `npm run web` and open the URL it prints. MetaMask switches to Fuji automatically. Use two browser profiles, one for the trader and one for the supplier. The `web/` folder is also published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
 The contract ABI is written to `deployments/TabProof.abi.json` on deploy.
 

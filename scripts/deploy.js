@@ -41,6 +41,11 @@ async function main() {
   const file = path.join(dir, `${network.name}.json`);
   fs.writeFileSync(file, JSON.stringify(out, null, 2) + "\n");
   console.log(`Wrote ${path.relative(process.cwd(), file)}`);
+  // Root-level copy the team checklist / interact script expects.
+  if (network.name === "fuji") {
+    fs.writeFileSync(path.join(__dirname, "..", "deployed.fuji.json"), JSON.stringify(out, null, 2) + "\n");
+    console.log("Wrote deployed.fuji.json");
+  }
 
   // ABI for the off-chain side / web UI.
   const artifact = await hre.artifacts.readArtifact("TabProof");

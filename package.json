@@ -13,7 +13,8 @@
     "interact:local": "hardhat run scripts/interact.js --network localhost",
     "web:sync": "node scripts/sync-web-config.js",
     "web": "npx --yes serve web",
-    "readme:fill": "node scripts/fill-readme.js"
+    "readme:fill": "node scripts/fill-readme.js",
+    "check": "hardhat run scripts/check.js --network fuji"
   },
   "repository": {
     "type": "git",
@@ -27,7 +28,7 @@
   },
   "homepage": "https://github.com/Sanenelisiwe1975/Tapproof#readme",
   "dependencies": {
-    "@openzeppelin/contracts": "^5.1.0"
+    "@openzeppelin/contracts": "^5.0.2"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
