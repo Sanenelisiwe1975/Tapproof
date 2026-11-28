@@ -10,7 +10,9 @@
     "deploy": "hardhat run scripts/deploy.js --network fuji",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "interact": "hardhat run scripts/interact.js --network fuji",
-    "interact:local": "hardhat run scripts/interact.js --network localhost"
+    "interact:local": "hardhat run scripts/interact.js --network localhost",
+    "web:sync": "node scripts/sync-web-config.js",
+    "web": "npx --yes serve web"
   },
   "repository": {
     "type": "git",

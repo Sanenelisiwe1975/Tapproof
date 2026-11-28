@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TabProof</title>
+  <meta name="description" content="Bonded running tabs for informal traders: pay suppliers with free signed vouchers." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✓</span>
+      <div>
+        <h1>TabProof</h1>
+        <p class="tag">Pay your supplier with a signature, not a gas fee</p>
+      </div>
+    </div>
+    <div class="wallet">
+      <span class="badge test">test money</span>
+      <span id="netBadge" class="badge">…</span>
+      <span id="acct" class="acct hidden"></span>
+      <button id="connectBtn" class="btn primary">Connect wallet</button>
+    </div>
+  </header>
+
+  <div id="globalBanner" class="banner hidden"></div>
+
+  <nav class="roles" role="tablist">
+    <button class="role active" data-role="trader" role="tab">I'm a TRADER</button>
+    <button class="role" data-role="supplier" role="tab">I'm a SUPPLIER</button>
+  </nav>
+
+  <main>
+    <!-- ================= TRADER ================= -->
+    <section id="trader" class="view">
+      <div class="card">
+        <h2>1 · Open a tab with a supplier</h2>
+        <p class="hint">Lock a bond once. After that every sale is a free signed voucher.</p>
+        <label>Supplier wallet address<input id="openSupplier" placeholder="0x…" autocomplete="off" /></label>
+        <label>Bond (AVAX)<input id="openBond" type="number" step="0.001" min="0" value="0.05" inputmode="decimal" /></label>
+        <button id="openBtn" class="btn primary wide">Open tab &amp; lock bond</button>
+      </div>
+
+      <div class="card">
+        <h2>2 · Pay supplier (free)</h2>
+        <label>Tab<select id="payTab"><option value="">Connect wallet / open a tab first</option></select></label>
+        <div id="payInfo" class="muted small"></div>
+        <label>Amount for this sale (AVAX)<input id="payAmount" type="number" step="0.001" min="0" placeholder="0.005" inputmode="decimal" /></label>
+        <div id="payWarn" class="warn hidden"></div>
+        <button id="payBtn" class="btn primary wide">Sign voucher — no gas</button>
+        <div id="voucherOut" class="voucher hidden">
+          <div id="voucherLabel" class="ok-pill">Signed for free ✓</div>
+          <div id="qr" class="qr"></div>
+          <pre id="voucherJson" class="json"></pre>
+          <div class="row">
+            <button id="copyBtn" class="btn">Copy voucher</button>
+            <a id="waLink" class="btn whatsapp" target="_blank" rel="noopener">Share on WhatsApp</a>
+          </div>
+        </div>
+        <details class="history"><summary>Vouchers signed on this tab</summary><ol id="payHistory" class="small"></ol></details>
+        <div class="demo">
+          <button id="cheatBtn" class="btn danger-outline wide">Simulate cheat (demo): re-use last voucher number</button>
+          <p class="hint">Demo only: signs a second voucher with the same number but a lower total. Give it to the supplier to show the bond being slashed.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>My tabs</h2>
+        <div id="traderTabs" class="tabs"><p class="muted">Connect your wallet to see your tabs.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SUPPLIER ================= -->
+    <section id="supplier" class="view hidden">
+      <div id="fraudBanner" class="fraud hidden"></div>
+
+      <div class="card">
+        <h2>Receive a voucher</h2>
+        <p class="hint">Paste the voucher (or the whole WhatsApp message), or scan the trader's QR code.</p>
+        <textarea id="voucherIn" rows="4" placeholder='{"tabId":"1","nonce":"3","total":"20000000000000000","signature":"0x…"}'></textarea>
+        <div class="row">
+          <button id="checkBtn" class="btn primary">Check voucher</button>
+          <button id="scanBtn" class="btn">Scan QR</button>
+        </div>
+        <div id="scanBox" class="scan hidden"><div id="reader"></div><button id="scanStop" class="btn small">Stop camera</button></div>
+        <div id="checkResult" class="result hidden"></div>
+        <button id="redeemBtn" class="btn primary wide hidden">Redeem now</button>
+      </div>
+
+      <div class="card">
+        <h2>Tabs I supply</h2>
+        <div id="supplierTabs" class="tabs"><p class="muted">Connect your wallet to see tabs that pay you.</p></div>
+      </div>
+
+      <div class="card">
+        <h2>Vouchers received</h2>
+        <p class="hint">Kept on this device. TabProof checks them against each other automatically to catch cheating.</p>
+        <div id="received" class="small"><p class="muted">None yet.</p></div>
+      </div>
+
+      <details class="card">
+        <summary><h2 class="inline">Prove fraud manually</h2></summary>
+        <p class="hint">Two vouchers from the same tab with the same number but different totals, or a higher number with a lower total.</p>
+        <textarea id="fraudA" rows="3" placeholder="Voucher A"></textarea>
+        <textarea id="fraudB" rows="3" placeholder="Voucher B"></textarea>
+        <button id="fraudBtn" class="btn danger wide">Prove fraud &amp; claim bond</button>
+      </details>
+    </section>
+
+    <!-- ================= ACTIVITY ================= -->
+    <section class="card">
+      <h2>Activity <span id="feedTab" class="muted small"></span></h2>
+      <div id="feed" class="feed"><p class="muted">Pick a tab to see its on-chain history.</p></div>
+    </section>
+  </main>
+
+  <footer class="foot small muted">
+    <span id="contractLine"></span>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
