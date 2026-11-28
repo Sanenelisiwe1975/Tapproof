@@ -1,0 +1,18 @@
+{
+  "network": "fuji",
+  "chainId": 43113,
+  "contract": "TabProof",
+  "address": "0xEB44611433143C4b4b7f43Ba490A82df5b2a5Bf3",
+  "challengePeriod": 300,
+  "deployer": "0x780f67f435A74ED5fdf18C850611bE57d5F81ea7",
+  "txHash": "0x8bf604ef1a24dc794d607654d60132a402ccc4eb21375bd848ab582a5c1acc66",
+  "blockNumber": 61759186,
+  "eip712Domain": {
+    "name": "TabProof",
+    "version": "1",
+    "chainId": 43113,
+    "verifyingContract": "0xEB44611433143C4b4b7f43Ba490A82df5b2a5Bf3"
+  },
+  "explorer": "https://testnet.snowtrace.io/address/0xEB44611433143C4b4b7f43Ba490A82df5b2a5Bf3",
+  "deployedAt": "2026-11-28T09:56:12.166Z"
+}
