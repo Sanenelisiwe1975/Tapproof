@@ -12,7 +12,8 @@
     "interact": "hardhat run scripts/interact.js --network fuji",
     "interact:local": "hardhat run scripts/interact.js --network localhost",
     "web:sync": "node scripts/sync-web-config.js",
-    "web": "npx --yes serve web"
+    "web": "npx --yes serve web",
+    "readme:fill": "node scripts/fill-readme.js"
   },
   "repository": {
     "type": "git",

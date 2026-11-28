@@ -41,8 +41,9 @@ async function send(step, description, txPromise) {
   if (receipt.status !== 1) throw new Error(`Transaction failed: ${tx.hash}`);
   console.log("Success.");
   console.log(`  ${txLink(tx.hash)}`);
-  txLog.push({ step, description, hash: tx.hash, block: receipt.blockNumber, explorer: EXPLORER ? `${EXPLORER}/tx/${tx.hash}` : null });
-  fs.writeFileSync(txFile, JSON.stringify({ network: network.name, contract: address, transactions: txLog }, null, 2) + "\n");
+  // Flat array of { label, hash } so scripts/fill-readme.js can build the README table.
+  txLog.push({ step, label: description, hash: tx.hash, block: receipt.blockNumber, contract: address, explorer: EXPLORER ? `${EXPLORER}/tx/${tx.hash}` : null });
+  fs.writeFileSync(txFile, JSON.stringify(txLog, null, 2) + "\n");
   return receipt;
 }
 
