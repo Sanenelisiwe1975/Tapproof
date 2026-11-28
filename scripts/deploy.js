@@ -54,8 +54,8 @@ async function main() {
   if (network.name === "hardhat" || network.name === "localhost") return;
 
   // Let the explorer index the bytecode before verifying.
-  console.log("Waiting 5 confirmations before verification...");
-  await tx.wait(5);
+  console.log("Waiting 20s for the explorer to index the bytecode...");
+  await new Promise((r) => setTimeout(r, 20000));
   try {
     await hre.run("verify:verify", { address, constructorArguments: [CHALLENGE_PERIOD] });
   } catch (e) {

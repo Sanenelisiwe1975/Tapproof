@@ -56,7 +56,9 @@ The contract ABI is written to `deployments/TabProof.abi.json` on deploy.
 ## Deployment (Fuji)
 
 <!-- DEPLOYMENT:START -->
-- **TabProof:** [CONTRACT ADDRESS]
+- **TabProof:** [`0xEB44611433143C4b4b7f43Ba490A82df5b2a5Bf3`](https://testnet.snowtrace.io/address/0xEB44611433143C4b4b7f43Ba490A82df5b2a5Bf3)
+- **Deploy tx:** [`0x8bf604ef1a24dc794d607654d60132a402ccc4eb21375bd848ab582a5c1acc66`](https://testnet.snowtrace.io/tx/0x8bf604ef1a24dc794d607654d60132a402ccc4eb21375bd848ab582a5c1acc66)
+- **Challenge period:** 300 s
 <!-- DEPLOYMENT:END -->
 
 ### Demo transactions
