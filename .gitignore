@@ -3,3 +3,6 @@ node_modules
 cache
 artifacts
 coverage
+deployments/localhost.json
+transactions.localhost.json
+.claude/
